@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SmartReportDrive - (Lokal Demo)</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Style tambahan bisa dihapus jika Anda sudah memasukkannya ke styles.css */
+    #loading-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background-color:rgba(255,255,255,0.8);display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:9999;display:none;transition:opacity .3s}.spinner{border:4px solid rgba(0,0,0,0.1);width:36px;height:36px;border-radius:50%;border-left-color:var(--accent);animation:spin 1s ease infinite}@keyframes spin{to{transform:rotate(360deg)}}#custom-modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);display:none;align-items:center;justify-content:center;z-index:10000}.modal-content{background:white;padding:25px;border-radius:var(--radius-lg);width:90%;max-width:450px;box-shadow:var(--shadow-soft)}#modal-title{margin:0 0 10px 0;font-size:20px}#modal-message{margin:0 0 20px 0;color:var(--muted)}#modal-input-field{width:100%;padding:10px;border-radius:8px;border:1px solid var(--bg-2);margin-bottom:20px}.modal-actions{display:flex;justify-content:flex-end;gap:10px}
+  </style>
+</head>
+<body>
+
+  <div class="wrapper">
+    <header class="header">
+      <div class="title">
+        <h1>SmartReportDrive</h1>
+        <p>Manajemen laporan terpusat untuk tim Anda.</p>
+      </div>
+      <div class="header-actions">
+        <div id="user-info">
+          ID: <b id="user-id-display">Lokal-User</b>
+        </div>
+        <button id="logout-btn" class="btn btn-logout" title="Logout">
+          <i class="fas fa-sign-out-alt"></i>
+        </button>
+      </div>
+    </header>
+
+    <section class="card">
+      <div id="toggle-report-list" class="section-head clickable">
+        <div class="folder-icon"><i class="fas fa-folder"></i></div>
+        <h2>Daftar Laporan saya</h2>
+        <i class="fas fa-chevron-down chevron-icon"></i>
+      </div>
+      
+      <div id="report-content" class="collapsible-content">
+        <div id="file-list">
+          </div>
+        <div id="empty-state" class="empty" style="display: none;">
+          <p>Belum ada laporan. Unggah file pertama Anda di bawah!</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card upload-section">
+      <div class="upload-row">
+        <div id="drop-area" class="upload-area">
+          <p id="upload-instr" class="u-instr">
+            <i class="fas fa-cloud-upload-alt"></i>
+            Tarik & lepas file di sini, atau <strong>klik untuk memilih</strong>.
+          </p>
+        </div>
+        <div class="upload-actions">
+          <input type="file" id="file-input" class="input-file">
+          <button id="upload-btn" class="upload-btn" disabled>
+            <i class="fas fa-paper-plane"></i> Unggah Sekarang
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+  <div id="loading-overlay">
+      <div class="spinner"></div>
+      <span style="margin-top: 15px; color: var(--text);">Memproses...</span>
+  </div>
+  <div id="custom-modal">
+    <div class="modal-content">
+      <h3 id="modal-title">Judul</h3>
+      <p id="modal-message">Pesan.</p>
+      <div id="modal-input-container" style="display:none;">
+        <input type="text" id="modal-input-field">
+      </div>
+      <div class="modal-actions">
+        <button id="modal-cancel-btn" class="btn btn-view">Batal</button>
+        <button id="modal-confirm-btn" class="btn btn-comment">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

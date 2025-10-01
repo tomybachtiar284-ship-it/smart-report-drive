@@ -1,0 +1,279 @@
+/* login.css - Professional Styles for SmartReportDrive Login */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* Palet Warna Utama */
+    --accent: #e42525;
+    --accent-light: #0ecee8;
+    --accent-dark: #1c0ee1;
+    --danger: #f5365c;
+    
+    /* Warna Khusus Halaman Login */
+    --login-bg-dark: #1a2a47;
+    --login-bg-light: #2c446f;
+    --login-glass-bg: rgba(255, 255, 255, 0.08); /* Lebih transparan untuk efek glass */
+    --login-text-light: #e0e7ed;
+    --login-border: rgba(255, 255, 255, 0.2);
+
+    /* Warna Tombol Sosial */
+    --social-google: #DB4437;
+    --social-github: #e6ecf2;
+    --social-facebook: #e3e9f1;
+
+    /* Ukuran & Bayangan */
+    --radius-lg: 16px;
+    --radius-md: 10px;
+    --shadow-soft: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body.login-page-body {
+    font-family: "Inter", system-ui, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+    background: var(--login-bg-dark); /* Fallback jika gradien tidak didukung */
+}
+
+.login-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--login-bg-dark) 0%, var(--login-bg-light) 100%);
+    z-index: 0;
+    opacity: 0.9;
+    /* Efek abstrak */
+    background-image: radial-gradient(circle at 10% 20%, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 80%);
+    background-size: 800px 800px;
+    animation: moveBg 30s linear infinite alternate;
+}
+
+@keyframes moveBg {
+    from { background-position: 0% 0%; }
+    to { background-position: 100% 100%; }
+}
+
+.login-wrapper {
+    position: relative;
+    z-index: 1;
+    padding: 20px;
+    width: 100%;
+    max-width: 450px;
+}
+
+.login-card {
+    background: var(--login-glass-bg);
+    backdrop-filter: blur(12px); /* Efek blur kaca */
+    -webkit-backdrop-filter: blur(12px); /* Untuk Safari */
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--login-border);
+    color: var(--login-text-light);
+    text-align: center;
+}
+
+.login-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 25px;
+    font-size: 24px;
+    font-weight: 700;
+    color: white;
+}
+
+.login-logo i {
+    font-size: 30px;
+    color: var(--accent-light);
+}
+
+.login-title {
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0 0 10px 0;
+    color: white;
+}
+
+.login-subtitle {
+    font-size: 16px;
+    color: var(--login-text-light);
+    margin-bottom: 30px;
+}
+
+.form-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--login-text-light);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--login-border);
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 16px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--accent-light);
+    box-shadow: 0 0 0 3px rgba(142, 156, 231, 0.3);
+}
+
+.forgot-password {
+    text-align: right;
+    margin-bottom: 25px;
+    margin-top: -10px;
+}
+
+.forgot-password a {
+    color: var(--accent-light);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.forgot-password a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+.btn {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.login-btn.primary-btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    border: none;
+    background: linear-gradient(90deg, var(--accent), var(--accent-light));
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 10px 30px rgba(94, 114, 228, 0.3);
+    transition: all 0.3s ease;
+}
+
+.login-btn.primary-btn:hover {
+    box-shadow: 0 12px 35px rgba(94, 114, 228, 0.4);
+    transform: translateY(-2px);
+}
+
+.login-divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 30px 0;
+    color: var(--login-text-light);
+    font-size: 14px;
+}
+
+.login-divider::before,
+.login-divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid var(--login-border);
+}
+
+.login-divider:not(:empty)::before { margin-right: 1em; }
+.login-divider:not(:empty)::after { margin-left: 1em; }
+
+.social-login-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.social-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--login-border);
+    color: white;
+    font-size: 22px;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s ease;
+}
+
+.social-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-3px);
+}
+
+.social-btn.google-btn i { color: var(--social-google); }
+.social-btn.github-btn i { color: var(--social-github); }
+.social-btn.facebook-btn i { color: var(--social-facebook); }
+
+.register-text {
+    font-size: 14px;
+    color: var(--login-text-light);
+}
+
+.register-text a {
+    color: var(--accent-light);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.register-text a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+.error-text {
+    color: var(--danger);
+    font-weight: 500;
+    text-align: center;
+    min-height: 20px;
+    margin-top: -15px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+/* Responsif untuk layar kecil */
+@media (max-width: 480px) {
+    .login-card {
+        padding: 30px 20px;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        backdrop-filter: none;
+    }
+    .login-wrapper {
+        padding: 0;
+    }
+}
